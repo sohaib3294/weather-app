@@ -1,2 +1,50 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weather App</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="card"><h1>Weather</h1><form id="f"><input id="city" placeholder="Enter city e.g. Lahore" required><button>Search</button></form><div id="out"></div></main><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather App — live conditions by city</title>
+<meta name="description" content="Search any city and see live temperature, conditions, humidity and wind. Powered by the Open-Meteo API, no key needed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <header class="head">
+    <h1>Weather</h1>
+    <div class="units" role="group" aria-label="Temperature unit">
+      <button type="button" id="unit-c" aria-pressed="true">°C</button>
+      <button type="button" id="unit-f" aria-pressed="false">°F</button>
+    </div>
+  </header>
+
+  <form id="search-form" novalidate>
+    <label for="city">City</label>
+    <div class="row">
+      <input id="city" name="city" type="text" placeholder="e.g. Lahore"
+             autocomplete="off" maxlength="60" aria-describedby="status">
+      <button type="submit" id="search-btn">Search</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="result" class="result" hidden aria-label="Current weather">
+    <h2 id="place"></h2>
+    <p class="temp" id="temp"></p>
+    <p class="condition" id="condition"></p>
+    <dl class="details">
+      <div><dt>Feels like</dt><dd id="feels"></dd></div>
+      <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+      <div><dt>Wind</dt><dd id="wind"></dd></div>
+    </dl>
+  </section>
+
+  <section id="recents-wrap" hidden aria-label="Recent searches">
+    <h3>Recent</h3>
+    <div id="recents" class="recents"></div>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
